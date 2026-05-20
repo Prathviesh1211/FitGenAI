@@ -4,6 +4,7 @@ import { authClient } from "../lib/auth";
 
 interface AuthContextType{
     user:User | null,
+    isLoading:boolean,
 }
 
 const AuthContext=createContext<AuthContextType | null>(null)
@@ -11,10 +12,11 @@ const AuthContext=createContext<AuthContextType | null>(null)
 const AuthProvider=({children}:{children:ReactNode})=>{
 
     const [neonUser,setNeonUser]=useState<any>(null);
-
+    const [isLoading,setIsLoading]=useState<boolean>(false);
 
     useEffect(()=>{
         const loadUser=async ()=>{
+            setIsLoading(true);
         try{    
             const result=await authClient.getSession();
             if(result && result.data){
@@ -24,13 +26,15 @@ const AuthProvider=({children}:{children:ReactNode})=>{
             }
         }catch(error){
             setNeonUser(null);
+        }finally{
+            setIsLoading(false);
         }
     }
         loadUser();
     },[])
 
     return <AuthContext.Provider
-        value={{user:neonUser}}
+        value={{user:neonUser,isLoading}}
     >{children}</AuthContext.Provider>
 }
 

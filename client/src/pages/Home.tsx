@@ -1,9 +1,15 @@
-import React from 'react'
+import { Navigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
 const Home = () => {
+  const {user,isLoading}=useAuth();
+
+  if(user && !isLoading){
+    return <Navigate to={''}/>
+  }
   return (
     <div>
-      Welcome to homepage
+      HOPME PAGE
     </div>
   )
 }
