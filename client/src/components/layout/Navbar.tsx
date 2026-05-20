@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Dumbbell } from "lucide-react";
 import { Button } from "../ui/Button";
 import {useAuth} from "../../context/AuthContext"
+import { UserButton } from "@neondatabase/neon-js/auth/react";
 
 const Navbar = () => {
   const {user} =useAuth();
@@ -24,6 +25,20 @@ const Navbar = () => {
                    My Plan
                 </Button>
               </Link>
+              <UserButton
+  className="
+    !bg-accent 
+    !text-black 
+    hover:!bg-black 
+    hover:!text-white
+    [&_*]:!text-black
+    hover:[&_*]:!text-white
+  "
+/>
+              {/* <UserButton className= "!bg-accent 
+    !text-black 
+    hover:!bg-accent-hover
+    [&_*]:!text-black" /> */}
             </>
           ) : (
             <>
